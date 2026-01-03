@@ -1,0 +1,231 @@
+
+================================================================================
+                                  README.md
+================================================================================
+
+# Transparent Search Engine 🕵️‍♂️✨
+
+**An AI-powered local search engine that doesn't hide its logic.**
+*Visualizing the secure path from "Natural Language" to "System Execution".*
+
+---
+
+## 🌟 Overview
+The **Transparent Search Engine** is a full-stack application that lets you search your local computer using natural language (powered by Google Gemini). Unlike standard AI tools, it features a **Real-Time Security Visualizer** that shows you exactly how your request is processed, validated, audited, and executed.
+
+## 📦 Tech Stack
+*   **Frontend**: React, Vite, TailwindCSS
+*   **Backend**: Python, FastAPI, MCP (Model Context Protocol)
+*   **AI**: Google Gemini API
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+*   Node.js & npm
+*   Python 3.10+
+*   A Google Gemini API Key
+
+### 2. Backend Setup
+```bash
+cd backend
+# Create/Activate venv
+# Install dependencies: pip install -r requirements.txt
+# Set your GEMINI_API_KEY in .env
+
+# Run Server
+..\.venv\Scripts\uvicorn src.api:app --reload --port 8000
+```
+
+### 3. Frontend Setup
+```bash
+cd frontend
+# Install dependencies: npm install
+
+# Run Interface
+npm run dev
+```
+
+### 4. Usage
+Go to `http://localhost:5173` and type:
+> "Find all python files in the backend folder"
+
+Watch the pipeline light up and see your results!
+
+## 📄 Documentation
+*   [Introduction](INTRODUCTION.md)
+*   [User Manual](USER_MANUAL.md)
+*   [Tech Stack](TECH_STACK.md)
+
+
+================================================================================
+                               INTRODUCTION.md
+================================================================================
+
+# 🌟 Introduction: The Transparent Search Engine
+
+## The Problem: The "Black Box" of AI
+In modern software, AI Agents are becoming powerful. They can read your files, execute commands, and make decisions. However, they mostly operate as **"Black Boxes"**. You ask a question, and magic happens—but you don't know:
+*   *What files did it look at?*
+*   *Did it try to delete something?*
+*   *Did it send my data to a server?*
+*   *Who authorized this action?*
+
+## The Solution: Radical Transparency
+The **Transparent Search Engine** is a proof-of-concept application designed to solve this trust gap. It combines the convenience of **Natural Language Search** with a real-time **Security Visualization**.
+
+Instead of hiding the complexity, we visualize it. Every time you ask a question like *"Find my passwords"*, you watch the system pause, check your permissions, validate the request, translate your intent, and audit the action—all in real-time.
+
+## Key Goals
+1.  **Usability**: Speak to your computer in plain English.
+2.  **Security**: Enforce strict "Zero Trust" capabilities (e.g., `standard_user` vs `admin`).
+3.  **Education**: Demystify how AI Agents effectively "think" and interact with system tools.
+
+## Who is this for?
+*   **Developers** who want to build secure AI agents.
+*   **Users** who want to understand how their AI assistant interacts with their data.
+*   **Security Auditors** looking for a framework to trace AI tool usage.
+
+
+================================================================================
+                                TECH_STACK.md
+================================================================================
+
+# 🛠️ Technology Stack
+
+The **Transparent Search Engine** is built using a modern, high-performance stack designed for real-time responsiveness, security, and AI integration.
+
+## 🖥️ Frontend (User Interface)
+
+*   **Runtime & Build Tool**: [Vite](https://vitejs.dev/) - For lightning-fast hot module replacement (HMR) and optimized builds.
+*   **Framework**: [React](https://react.dev/) (v18) - Component-based UI architecture.
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework for rapid, responsive design with "Glassmorphism" aesthetics.
+*   **Icons**: [Lucide React](https://lucide.dev/) - Consistent, lightweight SVG icons.
+*   **Communication**: **Server-Sent Events (SSE)** - For real-time streaming of security pipeline events from backend to frontend.
+
+## ⚙️ Backend (API & Logic)
+
+*   **Language**: [Python](https://www.python.org/) (3.10+)
+*   **Web Framework**: [FastAPI](https://fastapi.tiangolo.com/) - High-performance async web API framework.
+*   **Server**: [Uvicorn](https://www.uvicorn.org/) - ASGI web server implementation.
+*   **Data Validation**: [Pydantic](https://docs.pydantic.dev/) - Robust data parsing and validation for JSON-RPC payloads.
+*   **AI Integration**: [Google Gemini API](https://ai.google.dev/) (via `google-generativeai` SDK) - Generative AI model for natural language understanding and intent translation.
+
+## 🔐 Architecture & Protocols
+
+*   **MCP (Model Context Protocol)**: A standardized protocol for connecting AI models to external tools and context.
+*   **JSON-RPC 2.0**: Stateless, light-weight remote procedure call protocol used for tool execution requests.
+*   **7-Segment Security Pipeline**: Custom architecture ensuring every AI action passes through strict gates:
+    1.  **Ingress** (Format Check)
+    2.  **Validation** (Schema Check)
+    3.  **Authorization** (User Perms)
+    4.  **Resolution** (AI Mapping)
+    5.  **Policy** (Access Control)
+    6.  **Audit** (Logging)
+    7.  **Execution** (Runtime)
+
+## 📂 Development Tools
+
+*   **Virtual Environment**: `venv` - Isolated Python dependencies.
+*   **Package Management**: `npm` (Frontend) / `pip` (Backend).
+
+
+================================================================================
+                               USER_MANUAL.md
+================================================================================
+
+# 📘 Transparent Search Engine - User Manual
+
+**Version**: 1.0  
+**Date**: January 2026
+
+---
+
+## 📑 Table of Contents
+1.  [Getting Started](#-getting-started)
+2.  [Using the Search Engine](#-using-the-search-engine)
+3.  [Understanding the Interface](#-understanding-the-interface)
+4.  [Troubleshooting](#-troubleshooting)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+*   **Python 3.10+**
+*   **Node.js 18+**
+*   **Google Gemini API Key** (in `backend/.env`)
+
+### Installation & Launch
+
+1.  **Start the Backend Server**
+    Open your terminal/command prompt:
+    ```bash
+    cd backend
+    ..\.venv\Scripts\activate   # Activate virtual environment
+    uvicorn src.api:app --reload --port 8000
+    ```
+    *Success Indicator: You will see "Application startup complete".*
+
+2.  **Start the Frontend Interface**
+    Open a second terminal:
+    ```bash
+    cd frontend
+    npm run dev
+    ```
+    *Success Indicator: You will see a local URL, usually `http://localhost:5173`.*
+
+3.  **Access the App**
+    Open your web browser and go to **http://localhost:5173**.
+
+---
+
+## 🔍 Using the Search Engine
+
+### Performing a Search
+1.  Locate the large **Search Bar** at the top of the screen.
+2.  Type your request in **Natural Language**. You do not need specific commands.
+    *   *Example 1*: "Find all python files in the src folder"
+    *   *Example 2*: "Search for 'api_key' in the backend configuration"
+3.  Press **Enter** or click the **Search Icon**.
+
+### Opening Files
+1.  When results appear below the visualization, browse through the cards.
+2.  Each card shows the **File Path**, **Line Number**, and a **Code Snippet**.
+3.  Click the **"OPEN ↗"** button on the top-right of any card.
+4.  The file will immediately open in your system's default editor (e.g., VS Code, Notepad).
+
+---
+
+## 🧠 Understanding the Interface
+
+The center of the screen features the **Security Pipeline**. This visualizes the lifecycle of your request:
+
+| Stage | Icon | Meaning |
+| :--- | :--- | :--- |
+| **Ingress** | 📥 | The server received your request. |
+| **Validation** | ✅ | The data format is safe and correct. |
+| **Auth** | 🛡️ | Your user identity (`standard_user`) is verified. |
+| **Resolution** | 🧩 | The AI is deciding which tool to use. |
+| **Policy** | ⚖️ | The system checks if you are allowed to see these files. |
+| **Audit** | 📝 | The search action is permanently logged. |
+| **Execution** | 🚀 | The search is running on your hard drive. |
+
+---
+
+## ⚠️ Troubleshooting
+
+### "No results found"
+*   **Cause**: The query might be too specific, or the AI couldn't translate it.
+*   **Solution**: Try a broader query like "Find python files".
+
+### "Connection Refused" / "Search Failed"
+*   **Cause**: The backend server is not running.
+*   **Solution**: Check your backend terminal. If it stopped, run the `uvicorn` command again.
+
+### "Permission Denied" / "Capability Missing"
+*   **Cause**: Your user account doesn't have the "search" capability.
+*   **Solution**: (For Admins) Update `capability_store.py` to grant `use_grep` to the user.
+
+---
+*End of User Manual*
+*(Note: To save as PDF, press Ctrl+P in your browser/viewer and select 'Save as PDF')*
